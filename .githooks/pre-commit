@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+set -eu
+
+echo "Running pre-commit checks..."
+
+if ! cargo fmt --all -- --check; then
+    echo ""
+    echo "Formatting check failed. Run 'make fmt' (or 'cargo fmt --all') and re-stage your changes."
+    exit 1
+fi
+
+if ! cargo clippy --workspace --all-targets --all-features -- -D warnings; then
+    echo ""
+    echo "Clippy check failed. Fix all warnings before committing."
+    exit 1
+fi
+
+echo "Pre-commit checks passed."

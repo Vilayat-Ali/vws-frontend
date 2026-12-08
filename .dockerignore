@@ -1,0 +1,14 @@
+/target
+.git
+.githooks
+.github
+.env
+.env.*
+docs
+assets
+*.md
+.editorconfig
+.gitattributes
+.pre-commit-config.yaml
+deny.toml
+Makefile
